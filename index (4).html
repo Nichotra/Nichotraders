@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicho Traders | Master the Markets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky-blue: #87CEEB; 
+            --deep-ocean: #073b4c;
+            --accent-gold: #FFD700;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* Restored Sky Blue and added a subtle chart pattern overlay */
+            background-color: var(--sky-blue);
+            background-image: linear-gradient(rgba(135, 206, 235, 0.85), rgba(135, 206, 235, 0.85)), 
+                              url('https://images.unsplash.com/photo-1611974717482-5da00aa00363?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--deep-ocean);
+            text-decoration: none;
+        }
+
+        /* --- Hero / Cover Page --- */
+        .hero {
+            height: 95vh;
+            /* High-quality Candlestick Chart Background */
+            background: linear-gradient(rgba(135, 206, 235, 0.7), rgba(135, 206, 235, 0.7)), 
+                        url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 12vw, 6.5rem);
+            color: var(--deep-ocean);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 4px 4px 0px var(--white);
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: #111;
+            max-width: 800px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .btn {
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: 0.3s all;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .btn-primary { background: var(--deep-ocean); color: white; }
+        .btn-gold { background: var(--accent-gold); color: #000; }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* --- Pricing Section --- */
+        .pricing-section {
+            padding: 100px 5%;
+            /* Added a secondary chart background for the pricing area */
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('https://images.unsplash.com/photo-1535320485706-44d43b91d530?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--deep-ocean);
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-radius: 25px;
+            width: 350px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: 0.4s;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .card:hover { transform: translateY(-15px); border-color: var(--accent-gold); }
+
+        .card.featured {
+            border: 4px solid var(--accent-gold);
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin: 20px 0;
+            color: #111;
+        }
+
+        .price span { font-size: 1.5rem; vertical-align: top; }
+
+        .features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 35px;
+        }
+
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .features li::before { content: "📈 "; margin-right: 8px; color: var(--deep-ocean); }
+
+        /* --- Contact Section --- */
+        .contact-area {
+            background: var(--deep-ocean);
+            color: white;
+            padding: 100px 10%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-grid a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        /* --- WhatsApp Floating --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-decoration: none;
+            z-index: 1000;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        footer {
+            background: #041e26;
+            color: #888;
+            padding: 50px 10%;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.2rem; }
+            .card.featured { transform: scale(1); }
+            .section-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">NICHO TRADERS</a>
+        <div class="nav-links">
+            <a href="#pricing" style="text-decoration:none; color:var(--deep-ocean); font-weight:700;">Mentorship Packages</a>
+        </div>
+    </nav>
+
+    <!-- Cover Page -->
+    <header class="hero">
+        <h1>NICHO TRADERS</h1>
+        <p>Turning Analysis into Profit. Your Bridge to Financial Freedom.</p>
+        <div class="hero-btns">
+            <a href="#pricing" class="btn btn-primary">Choose A Package</a>
+            <a href="https://wa.me/27814056137" class="btn btn-gold">Contact Mentor</a>
+        </div>
+    </header>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <h2 class="section-title">Trading Packages</h2>
+        <div class="container">
+            
+            <!-- Package 1 -->
+            <div class="card">
+                <h3>Starter Pack</h3>
+                <div class="price"><span>R</span>369</div>
+                <ul class="features">
+                    <li>Basic Market Structure</li>
+                    <li>Trading Tools Guide</li>
+                    <li>Risk Management 101</li>
+                    <li>Private Support Group</li>
+                </ul>
+                <a href="https://wa.me/27814056137?text=Hi%20Nicho%2C%20I'd%20like%20to%20start%20with%20the%20R369%20Pack" class="btn btn-primary">Enroll Now</a>
+            </div>
+
+            <!-- Package 2 -->
+            <div class="card featured">
+                <div style="background: var(--accent-gold); color: black; font-weight: bold; border-radius: 5px; margin-bottom: 10px; display: inline-block; padding: 2px 10px;">TOP SELLER</div>
+                <h3>Advanced Pro</h3>
+                <div class="price"><span>R</span>649</div>
+                <ul class="features">
+                    <li>Nicho Pro Strategy</li>
+                    <li>Live Market Analysis</li>
+                    <li>Institutional Liquidity</li>
+                    <li>VIP Signals (1 Month)</li>
+                </ul>
+                <a href="https://wa.me/27814056137?text=Hi%20Nicho%2C%20I'm%20joining%20the%20Pro%20Pack%20for%20R649" class="btn btn-gold">Secure Pro Spot</a>
+            </div>
+
+            <!-- Package 3 -->
+            <div class="card">
+                <h3>Masterclass</h3>
+                <div class="price"><span>R</span>999</div>
+                <ul class="features">
+                    <li>1-on-1 Personalized Coaching</li>
+                    <li>Prop Firm Mastery</li>
+                    <li>Psychology & Discipline</li>
+                    <li>Lifetime VIP Signals</li>
+                </ul>
+                <a href="https://wa.me/27814056137?text=Hi%20Nicho%2C%20I'm%20ready%20for%20the%201-on-1%20Masterclass%20(R999)" class="btn btn-primary">Go Master</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-area">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 20px;">Direct Contact</h2>
+        <p style="font-size: 1.1rem; opacity: 0.9;">Ready to take the next step? Reach out to me directly below.</p>
+        <div class="contact-grid">
+            <div>
+                <p style="margin-bottom: 5px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Email Address</p>
+                <a href="mailto:bafofx03@gmail.com">bafofx03@gmail.com</a>
+            </div>
+            <div>
+                <p style="margin-bottom: 5px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Phone / WhatsApp</p>
+                <a href="tel:0814056137">081 405 6137</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/27814056137" class="whatsapp-float" target="_blank">
+        <span style="font-size: 1.2rem;">WhatsApp</span>
+    </a>
+
+    <footer>
+        <p>&copy; 2024 Nicho Traders. All Rights Reserved.</p>
+        <p style="margin-top: 30px; font-size: 0.75rem; color: #445c63; max-width: 900px; margin-inline: auto; border-top: 1px solid #112d36; padding-top: 20px;">
+            <strong>High Risk Investment Warning:</strong> Trading Foreign Exchange (Forex) on margin carries a high level of risk and may not be suitable for all investors. Before deciding to trade, you should carefully consider your objectives and level of experience. Nicho Traders is an educational service and does not provide financial advice.
+        </p>
+    </footer>
+
+</body>
+</html>
